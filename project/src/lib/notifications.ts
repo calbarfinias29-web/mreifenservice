@@ -59,7 +59,13 @@ async function isChannelEnabled(channel: NotificationChannel): Promise<boolean> 
     .eq('channel', channel)
     .maybeSingle();
 
-  return data?.enabled ?? false;
+  // A missing row means "not configured" (the migration only seeds
+  // notification_events, not notification_settings). Mirror the edge function,
+  // which only treats an explicit `enabled === false` as OFF. Default the email
+  // channel to ON when unconfigured so status-change emails are queued;
+  // whatsapp stays OFF unless already enabled.
+  if (!data) return channel === 'email';
+  return data.enabled;
 }
 
 /**
