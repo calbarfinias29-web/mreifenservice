@@ -141,6 +141,16 @@ export default function Footer() {
             <Link to="/datenschutz" className="text-slate-500 hover:text-slate-300 transition-colors">{t('footer.datenschutz')}</Link>
           </div>
         </div>
+
+        {/* Credits */}
+        <div className="mt-8 pt-6 border-t border-slate-800/50 text-center">
+          <p className="text-slate-600 text-xs">
+            Created by F.D.J. ·{' '}
+            <a href="mailto:calbarfinias29@gmail.com" className="text-slate-500 hover:text-blue-400 transition-colors">
+              calbarfinias29@gmail.com
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
